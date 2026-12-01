@@ -90,6 +90,12 @@ GitHub Pages (React build)  ──HTTPS──▶  container host such as Google 
 
 I built this project with Claude Code as a coding assistant: I set the requirements and acceptance criteria for each step, and I reviewed every diff before it was merged. The agent setup (project rules, `/plan`, `/test` and `/review` commands, a read-only reviewer subagent and a syntax-check hook) is in `CLAUDE.md` and `.claude/`, and the workflow is described in [docs/how-this-was-built.md](docs/how-this-was-built.md).
 
+## What went wrong and what I would change
+
+- **A race condition that only the full-stack tests caught.** When I added two tasks quickly, the second one sometimes disappeared. With the API, saving takes a moment; when the first save finished, the app cleared the input box and wiped the text I had already typed for the second task. The localStorage tests never saw it, because saving there is instant. The Playwright tests against the real FastAPI back end failed on it. I fixed it by clearing the box as soon as the form is submitted and putting the text back if the save fails, and I made the test wait for each task to appear.
+- **Configuration that only broke on a clean machine.** The first version was missing `package.json` and the TypeScript configs, and the Playwright config had a type error that only showed up under `tsc -b`. Running every check from a fresh clone, the same way CI does, is now my first step before sharing a project.
+- **What I would change:** move from SQLite to Postgres, add editing of task titles, and split the front-end tests into smaller files as the app grows.
+
 ## Project structure
 
 ```
@@ -114,8 +120,10 @@ CLAUDE.md          project rules that Claude Code reads every session
 docs/              notes on how the project was built
 ```
 
-## Next steps
+## What I would change next
 
 - Move from SQLite to a managed PostgreSQL database so demo data persists
 - Deploy the back end automatically from GitHub Actions
 - Add editing of task titles in the UI (the API already supports it)
+
+
