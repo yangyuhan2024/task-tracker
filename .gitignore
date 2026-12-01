@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Playwright output
+playwright-report/
+test-results/
+blob-report/
+
+# Local databases (the back end creates these on first run)
+*.db
+backend/e2e-tasks.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets and local overrides (.env.development only holds the local API URL, so it is committed)
+.env
+.env.local
+.env.*.local
+
+# Personal Claude Code settings and notes
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS and editor files
+.DS_Store
+.vscode/
